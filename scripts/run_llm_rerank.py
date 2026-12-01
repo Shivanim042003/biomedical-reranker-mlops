@@ -25,8 +25,9 @@ def main():
     p.add_argument("tag")
     p.add_argument("--top_k", type=int, default=20)
     p.add_argument("--n_queries", type=int, default=None)
-    p.add_argument("--price_in", type=float, default=0.10, help="$ per million input tokens")
-    p.add_argument("--price_out", type=float, default=0.50, help="$ per million output tokens")
+    p.add_argument("--max_tokens", type=int, default=16)
+    p.add_argument("--price_in", type=float, default=0.01, help="$ per million input tokens")
+    p.add_argument("--price_out", type=float, default=0.04, help="$ per million output tokens")
     a = p.parse_args()
 
     key = os.environ.get("OPENROUTER_API_KEY")
@@ -41,10 +42,19 @@ def main():
         first_stage = json.load(f)
 
     cache = f"results/llm_cache/{a.model.replace('/', '__')}.jsonl"
-    scorer = LLMScorer(a.model, cache, api_key=key)
+    scorer = LLMScorer(a.model, cache, api_key=key, max_tokens=a.max_tokens)
     start = time.time()
     run = rerank_run(scorer, corpus, queries, first_stage, top_k=a.top_k)
     print(f"Scored {len(queries)} queries (top {a.top_k}) in {time.time() - start:.0f}s")
+
+    cost = (scorer.prompt_tokens * a.price_in + scorer.completion_tokens * a.price_out) / 1e6
+    print(
+        f"New API calls: {scorer.new_calls}, input tokens: {scorer.prompt_tokens}, "
+        f"output tokens: {scorer.completion_tokens}, estimated cost: ${cost:.3f}, "
+        f"unreadable replies: {scorer.parse_failures} of {scorer.scored}"
+    )
+    if scorer.parse_failures > 0.05 * scorer.scored:
+        raise SystemExit("ABORT: too many unreadable replies. Results not saved.")
 
     per_query = {n: evaluate(run, qrels, fn, k) for n, (fn, k) in SPECS.items()}
     with open(f"results/{a.dataset}_bm25_per_query.json") as f:
@@ -64,13 +74,6 @@ def main():
                 f"(95% CI {r['ci_low']:+.4f} to {r['ci_high']:+.4f}, "
                 f"significant: {r['significant']})"
             )
-
-    cost = (scorer.prompt_tokens * a.price_in + scorer.completion_tokens * a.price_out) / 1e6
-    print(
-        f"New API calls: {scorer.new_calls}, input tokens: {scorer.prompt_tokens}, "
-        f"output tokens: {scorer.completion_tokens}, estimated cost: ${cost:.3f}, "
-        f"unreadable replies: {scorer.parse_failures}"
-    )
 
     tag = a.tag + ("_pilot" if a.n_queries else "")
     Path("results").mkdir(exist_ok=True)

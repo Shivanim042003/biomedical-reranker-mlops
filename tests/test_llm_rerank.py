@@ -44,13 +44,16 @@ def test_scores_and_cache(tmp_path):
     assert fake2.calls == 0  # cache survives a restart
 
 
-def test_unparseable_answer_scores_zero_and_is_counted(tmp_path):
+def test_unreadable_answer_scores_zero_is_counted_and_not_cached(tmp_path):
     def bad(model, prompt):
         return {"content": "no idea", "prompt_tokens": 1, "completion_tokens": 1}
 
-    scorer = LLMScorer("m", tmp_path / "c.jsonl", call=bad)
+    path = tmp_path / "c.jsonl"
+    scorer = LLMScorer("m", path, call=bad)
     assert scorer.predict([("q", "d")]) == [0.0]
     assert scorer.parse_failures == 1
+    assert scorer.scored == 1
+    assert not path.exists()  # junk is never written to the cache
 
 
 def test_different_models_do_not_share_cache_entries(tmp_path):
@@ -58,4 +61,12 @@ def test_different_models_do_not_share_cache_entries(tmp_path):
     fake_a, fake_b = FakeCall(), FakeCall()
     LLMScorer("model-a", path, call=fake_a).predict([("q", "heart")])
     LLMScorer("model-b", path, call=fake_b).predict([("q", "heart")])
+    assert fake_a.calls == 1 and fake_b.calls == 1
+
+
+def test_different_max_tokens_do_not_share_cache_entries(tmp_path):
+    path = tmp_path / "c.jsonl"
+    fake_a, fake_b = FakeCall(), FakeCall()
+    LLMScorer("m", path, call=fake_a, max_tokens=16).predict([("q", "heart")])
+    LLMScorer("m", path, call=fake_b, max_tokens=300).predict([("q", "heart")])
     assert fake_a.calls == 1 and fake_b.calls == 1

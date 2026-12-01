@@ -27,7 +27,7 @@ def parse_score(text):
     return int(m.group()) if m else None
 
 
-def openrouter_call(model, prompt, api_key, retries=5):
+def openrouter_call(model, prompt, api_key, max_tokens=16, retries=5):
     import requests
 
     for attempt in range(retries):
@@ -39,7 +39,7 @@ def openrouter_call(model, prompt, api_key, retries=5):
                     "model": model,
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0,
-                    "max_tokens": 16,
+                    "max_tokens": max_tokens,
                 },
                 timeout=60,
             )
@@ -49,6 +49,7 @@ def openrouter_call(model, prompt, api_key, retries=5):
                     usage = data.get("usage", {})
                     return {
                         "content": data["choices"][0]["message"]["content"] or "",
+                        "finish_reason": data["choices"][0].get("finish_reason"),
                         "prompt_tokens": usage.get("prompt_tokens", 0),
                         "completion_tokens": usage.get("completion_tokens", 0),
                     }
@@ -61,15 +62,22 @@ def openrouter_call(model, prompt, api_key, retries=5):
 
 
 class LLMScorer:
-    """Scores (query, document) pairs 0-3 with an LLM. Every reply is cached on disk."""
+    """Scores (query, document) pairs 0-3 with an LLM.
 
-    def __init__(self, model, cache_path, api_key=None, call=None, workers=8):
+    Readable replies are cached on disk. Unreadable replies are not cached.
+    """
+
+    def __init__(self, model, cache_path, api_key=None, call=None, workers=8, max_tokens=16):
         self.model = model
+        self.max_tokens = max_tokens
         self.cache_path = Path(cache_path)
         self.workers = workers
-        self._call = call or (lambda m, p: openrouter_call(m, p, api_key))
+        self._call = call or (
+            lambda m, p: openrouter_call(m, p, api_key, max_tokens=self.max_tokens)
+        )
         self._lock = threading.Lock()
         self.cache = {}
+        self.scored = 0
         self.new_calls = 0
         self.prompt_tokens = 0
         self.completion_tokens = 0
@@ -82,7 +90,8 @@ class LLMScorer:
                     self.cache[rec["key"]] = rec
 
     def _key(self, prompt):
-        return hashlib.sha256((self.model + "\n" + prompt).encode("utf-8")).hexdigest()
+        text = f"{self.model}\n{self.max_tokens}\n{prompt}"
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     def _score_prompt(self, prompt):
         key = self._key(prompt)
@@ -90,19 +99,21 @@ class LLMScorer:
             rec = self.cache.get(key)
         if rec is None:
             rec = {"key": key, **self._call(self.model, prompt)}
+            usable = parse_score(rec["content"]) is not None
             with self._lock:
-                self.cache[key] = rec
-                with open(self.cache_path, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(rec) + "\n")
                 self.new_calls += 1
                 self.prompt_tokens += rec.get("prompt_tokens", 0)
                 self.completion_tokens += rec.get("completion_tokens", 0)
+                if usable:
+                    self.cache[key] = rec
+                    with open(self.cache_path, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(rec) + "\n")
         score = parse_score(rec["content"])
-        if score is None:
-            with self._lock:
+        with self._lock:
+            self.scored += 1
+            if score is None:
                 self.parse_failures += 1
-            score = 0
-        return float(score)
+        return float(score or 0)
 
     def predict(self, pairs, batch_size=None):
         prompts = [build_prompt(q, d) for q, d in pairs]
