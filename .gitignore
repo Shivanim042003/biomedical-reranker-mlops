@@ -1,0 +1,8 @@
+mlruns/
+data/raw/*
+data/processed/*
+__pycache__/
+.env
+*.onnx
+.ipynb_checkpoints/
+.venv/
