@@ -9,12 +9,16 @@ SYSTEMS = [
     ("BM25", "bm25"),
     ("MiniLM (general)", "minilm_general"),
     ("MedCPT", "medcpt"),
+    ("Solar-mini (LLM)", "solar_mini"),
 ]
 METRICS = ["ndcg@10", "mrr@10", "hit@10"]
 COMPARISONS = [
     ("MiniLM (general)", "BM25"),
     ("MedCPT", "BM25"),
+    ("Solar-mini (LLM)", "BM25"),
     ("MedCPT", "MiniLM (general)"),
+    ("Solar-mini (LLM)", "MiniLM (general)"),
+    ("Solar-mini (LLM)", "MedCPT"),
 ]
 
 
