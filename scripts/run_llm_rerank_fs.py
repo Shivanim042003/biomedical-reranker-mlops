@@ -1,4 +1,4 @@
-import argparse, json, statistics, time
+import argparse, json, os, statistics, time
 from pathlib import Path
 from src.data import load_beir
 from src.metrics import evaluate, hit_at_k, ndcg_at_k, reciprocal_rank
@@ -21,7 +21,7 @@ corpus, queries, qrels = load_beir(f"data/raw/{a.dataset}")
 with open(f"results/runs/{a.dataset}_{a.first_stage}_top100.json") as f:
     first_stage = json.load(f)
 cache = f"results/llm_cache/{a.model.replace('/', '__')}.jsonl"
-scorer = LLMScorer(a.model, cache, max_tokens=a.max_tokens)
+scorer = LLMScorer(a.model, cache, api_key=os.environ["OPENROUTER_API_KEY"], max_tokens=a.max_tokens)
 start = time.time()
 run = rerank_run(scorer, corpus, queries, first_stage, top_k=a.top_k)
 print(f"Scored {len(queries)} queries (top {a.top_k}) in {time.time()-start:.0f}s")
