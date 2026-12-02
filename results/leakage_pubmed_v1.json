@@ -1,10 +1,10 @@
 {
   "files": [
-    "pubmed26n1332.xml.gz",
-    "pubmed26n1333.xml.gz",
-    "pubmed26n1334.xml.gz"
+    "pubmed26n1290.xml.gz",
+    "pubmed26n1291.xml.gz",
+    "pubmed26n1292.xml.gz"
   ],
-  "parsed": 54516,
+  "parsed": 79513,
   "eval_documents": {
     "scifact": 5183,
     "nfcorpus": 3633,
@@ -12,6 +12,6 @@
   },
   "overlap_count": 0,
   "overlap_examples": [],
-  "kept": 54516,
+  "kept": 49999,
   "method": "exact match after lowercasing and removing punctuation"
 }
