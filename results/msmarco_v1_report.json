@@ -1,0 +1,7 @@
+{
+ "source": "sentence-transformers/msmarco-bm25 triplet",
+ "seed": 42,
+ "sampled": 50000,
+ "overlap_dropped": 0,
+ "kept": 50000
+}

@@ -1,6 +1,6 @@
 ﻿# Data card: biomedical re-ranker training data v1
 
-Status: PubMed pairs built (Week 2). MS MARCO general subset: not built yet.
+Status: PubMed pairs and MS MARCO general subset built (Week 2).
 
 ## What it is
 Query-to-abstract pairs for fine-tuning a cross-encoder re-ranker, plus mined hard negatives.
@@ -11,7 +11,7 @@ Queries are synthetic: an LLM wrote one query per abstract, alternating question
 |---|---|---|
 | Abstracts | PubMed baseline files pubmed26n1290-1292 | 79,513 parsed (title plus abstract of 50+ words); 49,999 with MeSH terms kept |
 | Queries | upstage/solar-mini-4-5 via OpenRouter, temperature 0 | 20,000 generated |
-| General pairs | MS MARCO subset | planned, not built |
+| General pairs | MS MARCO triplets (sentence-transformers/msmarco-bm25, triplet subset) | 50,000 random unique queries, seed 42; 0 exact overlap with eval documents |
 
 Credit: PubMed data is Courtesy of the U.S. National Library of Medicine. NLM does not endorse this project.
 
@@ -32,10 +32,11 @@ Credit: PubMed data is Courtesy of the U.S. National Library of Medicine. NLM do
 
 ## Licences and redistribution
 - Abstract copyright is not settled by NLM's terms. Abstract text is not in the public repo; only IDs, queries and statistics are.
-- MS MARCO (when added): non-commercial research use only.
+- MS MARCO: non-commercial research use only. The Hugging Face page states no licence, so we follow MS MARCO's own terms. The sampled file stays out of git.
 - Base model cross-encoder/ms-marco-MiniLM-L-6-v2 and the MiniLM-L4, L12, TinyBERT-L2 and electra-base baselines: Apache-2.0. bge models: MIT.
 
 ## Files (local only, not in git)
-data/processed/pubmed_sample.jsonl, pairs_v1c_train.jsonl, pairs_v1c_val.jsonl, hardneg_v1_train.jsonl, hardneg_v1_val.jsonl
+data/processed/pubmed_sample.jsonl, pairs_v1c_train.jsonl, pairs_v1c_val.jsonl, hardneg_v1_train.jsonl, hardneg_v1_val.jsonl, msmarco_v1.jsonl
 Reports in git: results/leakage_pubmed_v1.json, pairs_v1_report.json, pairs_v1c_report.json, hardneg_v1_report.json
+
 
