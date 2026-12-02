@@ -42,14 +42,21 @@ def parse(path, min_words=50):
                 for a in el.findall("MedlineCitation/Article/Abstract/AbstractText")
             ]
             abstract = " ".join(p for p in parts if p)
+            mesh = [
+                text_of(m)
+                for m in el.findall(
+                    "MedlineCitation/MeshHeadingList/MeshHeading/DescriptorName"
+                )
+            ]
             el.clear()
             if pmid and title and len(abstract.split()) >= min_words:
-                yield {"id": pmid, "title": title, "abstract": abstract}
+                yield {"id": pmid, "title": title, "abstract": abstract, "mesh": mesh}
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--files", nargs="+", default=DEFAULT_FILES)
+    p.add_argument("--require_mesh", action="store_true")
     a = p.parse_args()
 
     folder = Path("data/raw/pubmed")
@@ -59,6 +66,7 @@ def main():
         for rec in parse(download(name, folder)):
             docs[rec["id"]] = rec
     print("parsed articles with abstracts:", len(docs))
+    print("with MeSH headings:", sum(1 for r in docs.values() if r["mesh"]))
 
     corpora = {}
     for ds in EVAL_SETS:
@@ -76,7 +84,7 @@ def main():
     kept = 0
     with open("data/processed/pubmed_sample.jsonl", "w", encoding="utf-8") as f:
         for i, r in docs.items():
-            if i not in bad:
+            if i not in bad and (r["mesh"] or not a.require_mesh):
                 f.write(json.dumps(r) + "\n")
                 kept += 1
     print("kept for training:", kept)
