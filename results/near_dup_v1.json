@@ -1,0 +1,352 @@
+{
+ "scifact": {
+  "eval_docs": 5183,
+  "pubmed_docs_at_or_above": {
+   "0.5": 2,
+   "0.7": 0,
+   "0.8": 0,
+   "0.9": 0
+  },
+  "top_examples": [
+   {
+    "pubmed_id": "40344041",
+    "eval_id": "6776834",
+    "score": 0.524,
+    "pubmed_title": "SARM1 loss protects retinal ganglion cells in a mouse model of autosomal dominant optic atrophy.",
+    "eval_title": "OPA1 gene therapy prevents retinal ganglion cell loss in a Dominant Optic Atrophy mouse model"
+   },
+   {
+    "pubmed_id": "40334157",
+    "eval_id": "3935126",
+    "score": 0.503,
+    "pubmed_title": "Enhanced CAR T-Cell Therapy for Lymphoma after Previous Failure.",
+    "eval_title": "Axicabtagene Ciloleucel CAR T\u2010Cell Therapy in Refractory Large B\u2010Cell Lymphoma"
+   },
+   {
+    "pubmed_id": "40355596",
+    "eval_id": "6559701",
+    "score": 0.497,
+    "pubmed_title": "TNF-\u03b1 inhibits Epstein Barr virus reactivation through the GPX4 mediated glutathione pathway.",
+    "eval_title": "Regulation of the latent-lytic switch in Epstein-Barr virus."
+   },
+   {
+    "pubmed_id": "40327889",
+    "eval_id": "19561411",
+    "score": 0.495,
+    "pubmed_title": "Myotubularin related protein 7, a novel STIM1 binding protein.",
+    "eval_title": "Junctophilin-4, a component of the endoplasmic reticulum-plasma membrane junctions, regulates Ca2+ d"
+   },
+   {
+    "pubmed_id": "40273910",
+    "eval_id": "22545779",
+    "score": 0.49,
+    "pubmed_title": "Hypothalamic PNOC/NPY neurons constitute mediators of leptin-controlled energy homeostasis.",
+    "eval_title": "Agouti-related peptide\u2013expressing neurons are mandatory for feeding"
+   },
+   {
+    "pubmed_id": "40330549",
+    "eval_id": "6559701",
+    "score": 0.488,
+    "pubmed_title": "Leveraging the interconnected unfolded protein response and NLRP3 inflammasome pathways to reactivat",
+    "eval_title": "Regulation of the latent-lytic switch in Epstein-Barr virus."
+   },
+   {
+    "pubmed_id": "40268695",
+    "eval_id": "19688024",
+    "score": 0.473,
+    "pubmed_title": "Restoring Cell-Cell Communication to Elicit Bystander Effect Using a DNA-Based Nanocomplex for Robus",
+    "eval_title": "IFI16 and cGAS cooperate in the activation of STING during DNA sensing in human keratinocytes"
+   },
+   {
+    "pubmed_id": "40275276",
+    "eval_id": "6776834",
+    "score": 0.467,
+    "pubmed_title": "OPA1 mutations in dominant optic atrophy: domain-specific defects in mitochondrial fusion and apopto",
+    "eval_title": "OPA1 gene therapy prevents retinal ganglion cell loss in a Dominant Optic Atrophy mouse model"
+   },
+   {
+    "pubmed_id": "40326073",
+    "eval_id": "27693891",
+    "score": 0.467,
+    "pubmed_title": "[The regulatory effect and mechanism of PGC-1\u03b1 on mitochondrial function].",
+    "eval_title": "Transcriptional integration of mitochondrial biogenesis."
+   },
+   {
+    "pubmed_id": "40288780",
+    "eval_id": "14831629",
+    "score": 0.466,
+    "pubmed_title": "Patent Ductus Arteriosus in Preterm Infants.",
+    "eval_title": "Patent ductus arteriosus: lack of evidence for common treatments."
+   },
+   {
+    "pubmed_id": "40287849",
+    "eval_id": "56893404",
+    "score": 0.464,
+    "pubmed_title": "Neonatal hypoglycaemia in the offsprings of parents with maturity-onset diabetes of the young (MODY)",
+    "eval_title": "Macrosomia and Hyperinsulinaemic Hypoglycaemia in Patients with Heterozygous Mutations in the HNF4A "
+   },
+   {
+    "pubmed_id": "40300834",
+    "eval_id": "9194077",
+    "score": 0.459,
+    "pubmed_title": "The Role of Neprilysin and Insulin-Degrading Enzyme in the Etiology of Sporadic Alzheimer's Disease.",
+    "eval_title": "Effects of Hypoxia and Oxidative Stress on Expression of Neprilysin in Human Neuroblastoma Cells and"
+   },
+   {
+    "pubmed_id": "40335997",
+    "eval_id": "463533",
+    "score": 0.457,
+    "pubmed_title": "Population norms of health-related quality of life in Iran: findings from a national EQ-5D-5L study.",
+    "eval_title": "Health-Related Quality of Life as Measured with EQ-5D among Populations with and without Specific Ch"
+   },
+   {
+    "pubmed_id": "40280999",
+    "eval_id": "15237660",
+    "score": 0.457,
+    "pubmed_title": "Assessing insecticide susceptibility status of Anopheles mosquitoes in Gondar zuria district, Northw",
+    "eval_title": "Challenges for malaria elimination in Zanzibar: pyrethroid resistance in malaria vectors and poor pe"
+   },
+   {
+    "pubmed_id": "40315644",
+    "eval_id": "30981192",
+    "score": 0.454,
+    "pubmed_title": "Frequency of residual combined dyslipidemia and hypertriglyceridemia in patients with coronary heart",
+    "eval_title": "How to control residual cardiovascular risk despite statin treatment: focusing on HDL-cholesterol."
+   }
+  ]
+ },
+ "nfcorpus": {
+  "eval_docs": 3633,
+  "pubmed_docs_at_or_above": {
+   "0.5": 4,
+   "0.7": 0,
+   "0.8": 0,
+   "0.9": 0
+  },
+  "top_examples": [
+   {
+    "pubmed_id": "40336302",
+    "eval_id": "MED-4676",
+    "score": 0.572,
+    "pubmed_title": "[La coop\u00e9ration interg\u00e9n\u00e9rationnelle au travail: une analyse de concept].",
+    "eval_title": "Dietary cholesterol and egg yolks: Not for patients at risk of vascular disease"
+   },
+   {
+    "pubmed_id": "40312115",
+    "eval_id": "MED-2356",
+    "score": 0.527,
+    "pubmed_title": "Alpha-gal syndrome: Recognizing and managing a tick-bite-related meat allergy.",
+    "eval_title": "The relevance of tick bites to the production of IgE antibodies to the mammalian oligosaccharide gal"
+   },
+   {
+    "pubmed_id": "40290024",
+    "eval_id": "MED-1565",
+    "score": 0.519,
+    "pubmed_title": "Lower Adherence to Lifestyle Recommendations of the World Cancer Research Fund/American Institute fo",
+    "eval_title": "Adherence to the World Cancer Research Fund/American Institute for Cancer Research guidelines and ri"
+   },
+   {
+    "pubmed_id": "40307595",
+    "eval_id": "MED-3129",
+    "score": 0.514,
+    "pubmed_title": "BRCA1/2 methylation and expression dynamics in hereditary breast and ovarian cancer: insights from g",
+    "eval_title": "BRCA1-methylated sporadic breast cancers are BRCA-like in showing a basal phenotype and absence of E"
+   },
+   {
+    "pubmed_id": "40337858",
+    "eval_id": "MED-4676",
+    "score": 0.487,
+    "pubmed_title": "[Caract\u00e9riser les sp\u00e9cificit\u00e9s de l'apprentissage interg\u00e9n\u00e9rationnel \u00e0 travers un atelier pilote en ",
+    "eval_title": "Dietary cholesterol and egg yolks: Not for patients at risk of vascular disease"
+   },
+   {
+    "pubmed_id": "40350585",
+    "eval_id": "MED-3193",
+    "score": 0.468,
+    "pubmed_title": "The radiologic and FDG uptake findings of osseous lesions incidentally detected on 18F-FDG-PET/CT im",
+    "eval_title": "11C-choline vs. 18F-FDG PET/CT in assessing bone involvement in patients with multiple myeloma"
+   },
+   {
+    "pubmed_id": "40274369",
+    "eval_id": "MED-3193",
+    "score": 0.447,
+    "pubmed_title": "Feasibility of Ultra-Low-Activity 18F-FDG PET/CT Imaging Using a Long-Axial-Field-of-View PET/CT Sys",
+    "eval_title": "11C-choline vs. 18F-FDG PET/CT in assessing bone involvement in patients with multiple myeloma"
+   },
+   {
+    "pubmed_id": "40346087",
+    "eval_id": "MED-3193",
+    "score": 0.443,
+    "pubmed_title": "Comparison of 68Ga-DOTATATE and 18F-FDG PET/CT for tumor staging and primary tumor volume delineatio",
+    "eval_title": "11C-choline vs. 18F-FDG PET/CT in assessing bone involvement in patients with multiple myeloma"
+   },
+   {
+    "pubmed_id": "40304402",
+    "eval_id": "MED-1026",
+    "score": 0.44,
+    "pubmed_title": "Wound, Pressure Ulcer and Burn Guidelines (2023)-5: Guidelines for the Management of Lower Leg Ulcer",
+    "eval_title": "Pressure changes in varicose veins."
+   },
+   {
+    "pubmed_id": "40274664",
+    "eval_id": "MED-4506",
+    "score": 0.436,
+    "pubmed_title": "The effect of dietary nitrate supplementation on resistance exercise performance: A dose-response in",
+    "eval_title": "Acute dietary nitrate supplementation improves cycling time trial performance."
+   },
+   {
+    "pubmed_id": "40343680",
+    "eval_id": "MED-1021",
+    "score": 0.434,
+    "pubmed_title": "Diabetic retinopathy-recommendations for screening and treatment.",
+    "eval_title": "Management of diabetic retinopathy: a systematic review."
+   },
+   {
+    "pubmed_id": "40301876",
+    "eval_id": "MED-2097",
+    "score": 0.431,
+    "pubmed_title": "Is there a relationship between periodontal conditions and asprosin levels in gingival crevicular fl",
+    "eval_title": "Nutritional intervention in patients with periodontal disease: clinical, immunological and microbiol"
+   },
+   {
+    "pubmed_id": "40354418",
+    "eval_id": "MED-3778",
+    "score": 0.43,
+    "pubmed_title": "Breast tenderness and swelling experiences related to menstrual cycles and ovulation in healthy prem",
+    "eval_title": "Vegetarian vs nonvegetarian diets, dietary restraint, and subclinical ovulatory disturbances: prospe"
+   },
+   {
+    "pubmed_id": "40317304",
+    "eval_id": "MED-3193",
+    "score": 0.429,
+    "pubmed_title": "Comparison of 18F-DPA714 PET/MRI and 18F-FDG PET/CT in patients with autoimmune encephalitis: a cros",
+    "eval_title": "11C-choline vs. 18F-FDG PET/CT in assessing bone involvement in patients with multiple myeloma"
+   },
+   {
+    "pubmed_id": "40329608",
+    "eval_id": "MED-2898",
+    "score": 0.429,
+    "pubmed_title": "Evaluation of the macula pigment optical density by a psychophysical test in dry age-related macular",
+    "eval_title": "Macular pigment and risk for age-related macular degeneration in subjects from a Northern European p"
+   }
+  ]
+ },
+ "trec-covid": {
+  "eval_docs": 171332,
+  "pubmed_docs_at_or_above": {
+   "0.5": 100,
+   "0.7": 0,
+   "0.8": 0,
+   "0.9": 0
+  },
+  "top_examples": [
+   {
+    "pubmed_id": "40335171",
+    "eval_id": "rec0061w",
+    "score": 0.684,
+    "pubmed_title": "Abusive Head Trauma.",
+    "eval_title": "Rise in the incidence of abusive head trauma during the COVID-19 pandemic."
+   },
+   {
+    "pubmed_id": "40270142",
+    "eval_id": "6419022a",
+    "score": 0.665,
+    "pubmed_title": "Enhanced diagnostic approaches for malignant pleural effusions: an extensive biochemical and statist",
+    "eval_title": "Management of Malignant Pleural Effusions"
+   },
+   {
+    "pubmed_id": "40319199",
+    "eval_id": "mqb7f2z3",
+    "score": 0.627,
+    "pubmed_title": "Factors affecting the refractive error after cataract surgery.",
+    "eval_title": "The new normal for cataract and refractive surgery due to COVID-19 (SARS-CoV-2)"
+   },
+   {
+    "pubmed_id": "40315877",
+    "eval_id": "jof127mo",
+    "score": 0.621,
+    "pubmed_title": "Isolated perianal Crohn's disease: a systematic review and expert consensus proposing novel diagnost",
+    "eval_title": "Treatment of Perianal Crohn Disease Fistulae"
+   },
+   {
+    "pubmed_id": "40339207",
+    "eval_id": "q7izuxlv",
+    "score": 0.607,
+    "pubmed_title": "Revisional Roux-en-Y gastric bypass after gastric banding leads to sustainable and significant addit",
+    "eval_title": "Revisional versus primary Roux-en-Y gastric bypass: a case-matched analysis."
+   },
+   {
+    "pubmed_id": "40332086",
+    "eval_id": "5msamb9i",
+    "score": 0.607,
+    "pubmed_title": "Microglia/Macrophages in Autoimmune Demyelinating Encephalomyelitis (Multiple Sclerosis/Neuromyeliti",
+    "eval_title": "Treating multiple sclerosis and neuromyelitis optica spectrum disorder during the COVID-19 pandemic"
+   },
+   {
+    "pubmed_id": "40335332",
+    "eval_id": "gcl9jgvu",
+    "score": 0.604,
+    "pubmed_title": "Real-life effectiveness and safety of tofacitinib and vedolizumab as 2nd-line for ulcerative colitis",
+    "eval_title": "Tofacitinib for ulcerative colitis: results of the prospective Dutch Initiative on Crohn and Colitis"
+   },
+   {
+    "pubmed_id": "40317304",
+    "eval_id": "40jyzfkp",
+    "score": 0.596,
+    "pubmed_title": "Comparison of 18F-DPA714 PET/MRI and 18F-FDG PET/CT in patients with autoimmune encephalitis: a cros",
+    "eval_title": "18F-FDG PET/CT and COVID-19"
+   },
+   {
+    "pubmed_id": "40320725",
+    "eval_id": "6zk0nsj6",
+    "score": 0.593,
+    "pubmed_title": "Long-term association of Ramadan fasting and depression score: results from MASHAD Cohort Study.",
+    "eval_title": "Ramadan fasting during Covid-19 pandemic"
+   },
+   {
+    "pubmed_id": "40280676",
+    "eval_id": "mzatrib3",
+    "score": 0.587,
+    "pubmed_title": "Case report: Clinical and surgical management of Dioctophyme renale in a dog.",
+    "eval_title": "Dioctophyma renale in a dog: Clinical diagnosis and surgical treatment"
+   },
+   {
+    "pubmed_id": "40315201",
+    "eval_id": "mqmm3qrk",
+    "score": 0.584,
+    "pubmed_title": "Effects on perfusion by stretching and rotation of forehead skin flaps, as measured by laser speckle",
+    "eval_title": "Blood perfusion in Hewes tarsoconjunctival flaps in pigs measured by laser speckle contrast imaging."
+   },
+   {
+    "pubmed_id": "40295484",
+    "eval_id": "2sz1whtd",
+    "score": 0.578,
+    "pubmed_title": "Effectiveness of Hearing Aid Adherence on Social Connectivity in Older Adults: A Scoping Review.",
+    "eval_title": "Social isolation, loneliness, and hearing loss during COVID-19"
+   },
+   {
+    "pubmed_id": "40276866",
+    "eval_id": "qhhbzi05",
+    "score": 0.575,
+    "pubmed_title": "Endovascular Thrombectomy for Ischemic Stroke With Large Infarct.",
+    "eval_title": "Time to Endovascular Thrombectomy for Acute Stroke."
+   },
+   {
+    "pubmed_id": "40326908",
+    "eval_id": "05jp48x8",
+    "score": 0.575,
+    "pubmed_title": "Examination of Pan-Immune-Inflammation Value and Lymphocyte-Monocyte Ratio in Sudden Sensorineural H",
+    "eval_title": "COVID -19 and sudden sensorineural hearing loss, a case report"
+   },
+   {
+    "pubmed_id": "40328362",
+    "eval_id": "q43l6hul",
+    "score": 0.574,
+    "pubmed_title": "The nucleocapsid protein of Crimean-Congo hemorrhagic fever virus interacts with eIF4A to promote th",
+    "eval_title": "Crimean-Congo Hemorrhagic Fever Virus Nucleocapsid Protein Augments mRNA Translation."
+   }
+  ]
+ },
+ "flag_threshold": 0.8,
+ "flagged_pubmed_docs": 0
+}

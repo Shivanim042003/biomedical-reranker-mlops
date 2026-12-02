@@ -24,7 +24,7 @@ Credit: PubMed data is Courtesy of the U.S. National Library of Medicine. NLM do
 6. Hard negatives: top-100 from BM25 and from bge-base-en-v1.5, skipping the top 3 ranks, dropping any candidate scoring above 95% of the true paper's bge-base similarity, 5 kept per system. Validation papers are never used as training negatives.
 
 ## Known limits
-- The leakage check catches exact copies only. A near-duplicate check is still to do.
+- Leakage checks: exact match (0 found) and TF-IDF near-duplicate against all three eval corpora (0 abstracts at 0.7 or above; highest 0.68, different papers on the same topic). Translations and heavy rewrites would not be caught.
 - The task is easy: the true paper is rank 1 for bge-base on 94% of train queries. Gains on this data may not transfer to the BEIR sets.
 - The topic filter is an LLM judgement on titles; a few real health papers may have been dropped.
 - Solar mini is a Preview model. Its terms on training with its outputs are not yet checked.
@@ -38,3 +38,4 @@ Credit: PubMed data is Courtesy of the U.S. National Library of Medicine. NLM do
 ## Files (local only, not in git)
 data/processed/pubmed_sample.jsonl, pairs_v1c_train.jsonl, pairs_v1c_val.jsonl, hardneg_v1_train.jsonl, hardneg_v1_val.jsonl
 Reports in git: results/leakage_pubmed_v1.json, pairs_v1_report.json, pairs_v1c_report.json, hardneg_v1_report.json
+
