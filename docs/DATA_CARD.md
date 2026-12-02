@@ -1,0 +1,40 @@
+﻿# Data card: biomedical re-ranker training data v1
+
+Status: PubMed pairs built (Week 2). MS MARCO general subset: not built yet.
+
+## What it is
+Query-to-abstract pairs for fine-tuning a cross-encoder re-ranker, plus mined hard negatives.
+Queries are synthetic: an LLM wrote one query per abstract, alternating question style and keyword style.
+
+## Sources
+| Part | Source | How used |
+|---|---|---|
+| Abstracts | PubMed baseline files pubmed26n1290-1292 | 79,513 parsed (title plus abstract of 50+ words); 49,999 with MeSH terms kept |
+| Queries | upstage/solar-mini-4-5 via OpenRouter, temperature 0 | 20,000 generated |
+| General pairs | MS MARCO subset | planned, not built |
+
+Credit: PubMed data is Courtesy of the U.S. National Library of Medicine. NLM does not endorse this project.
+
+## Pipeline and counts
+1. Leakage check against SciFact, NFCorpus and TREC-COVID corpora: exact match on normalised text (lowercase, punctuation stripped, MD5). Overlap found: 0.
+2. 20,000 queries generated (10,061 questions, 9,939 keyword phrases; mean 10.3 words).
+3. Dropped 891 queries whose words were 90%+ copied from the title. No duplicate queries. 19,109 pairs left.
+4. Dropped 2,070 papers judged non-health by a Solar yes/no title check (about 10.8%).
+5. Final: 16,202 train pairs, 837 validation pairs. The split is by source paper (MD5 of the PMID mod 20), so no paper is in both.
+6. Hard negatives: top-100 from BM25 and from bge-base-en-v1.5, skipping the top 3 ranks, dropping any candidate scoring above 95% of the true paper's bge-base similarity, 5 kept per system. Validation papers are never used as training negatives.
+
+## Known limits
+- The leakage check catches exact copies only. A near-duplicate check is still to do.
+- The task is easy: the true paper is rank 1 for bge-base on 94% of train queries. Gains on this data may not transfer to the BEIR sets.
+- The topic filter is an LLM judgement on titles; a few real health papers may have been dropped.
+- Solar mini is a Preview model. Its terms on training with its outputs are not yet checked.
+- Queries are model-written, not real user queries.
+
+## Licences and redistribution
+- Abstract copyright is not settled by NLM's terms. Abstract text is not in the public repo; only IDs, queries and statistics are.
+- MS MARCO (when added): non-commercial research use only.
+- Base model cross-encoder/ms-marco-MiniLM-L-6-v2 and the MiniLM-L4, L12, TinyBERT-L2 and electra-base baselines: Apache-2.0. bge models: MIT.
+
+## Files (local only, not in git)
+data/processed/pubmed_sample.jsonl, pairs_v1c_train.jsonl, pairs_v1c_val.jsonl, hardneg_v1_train.jsonl, hardneg_v1_val.jsonl
+Reports in git: results/leakage_pubmed_v1.json, pairs_v1_report.json, pairs_v1c_report.json, hardneg_v1_report.json
