@@ -36,6 +36,16 @@ def bm25_rank(texts, queries, k, k1=1.2, b=0.75, batch=500):
 def dense_rank(qe, de, k, batch=500):
     return np.vstack([topk(qe[s:s + batch] @ de.T, k) for s in range(0, len(qe), batch)])
 
+def dense_rank(qe, de, k, batch=500):
+    import torch
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    D = torch.from_numpy(np.asarray(de, dtype=np.float32)).to(dev)
+    out = []
+    for s in range(0, len(qe), batch):
+        q = torch.from_numpy(np.asarray(qe[s:s + batch], dtype=np.float32)).to(dev)
+        out.append((q @ D.T).topk(k, dim=1).indices.cpu().numpy())
+    return np.vstack(out)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="data/processed/")
@@ -95,4 +105,5 @@ def main():
         print(name, json.dumps(rep, indent=1))
     json.dump(report, open("results/hardneg_v2_report.json", "w"), indent=1)
 
-main()
+if __name__ == "__main__":
+    main()
