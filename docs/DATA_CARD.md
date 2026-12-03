@@ -40,3 +40,20 @@ data/processed/pubmed_sample.jsonl, pairs_v1c_train.jsonl, pairs_v1c_val.jsonl, 
 Reports in git: results/leakage_pubmed_v1.json, pairs_v1_report.json, pairs_v1c_report.json, hardneg_v1_report.json
 
 
+
+## Update 2026-12-02: licence change and v2 data
+
+**Why v2 exists.** The v1 queries and the v1 topic filter were produced with Upstage Solar mini. Article 7(1) of the Upstage terms restricts using outputs for competing model training and R&D. The wording is ambiguous, so it is treated as restrictive. The v1 data is therefore labelled Solar-generated: v1 results stay in the repo as experiments only, and no v1-trained model is to be released. Solar is used only as an evaluation baseline.
+
+**v2 generator.** Queries and topic labels now come from qwen/qwen3.8-27b (Apache-2.0, listed as distillation-permitted on OpenRouter), thinking off. Provider-level terms for Qwen on OpenRouter have not been checked separately.
+
+**v2 data (same 20,000 source papers per the query file, split by source paper).**
+- 20,000 queries in three styles chosen by id mod 3: question 6,696, keyword phrase 6,690, claim 6,614.
+- 1 duplicate query dropped; 963 dropped for title overlap of 0.9 or more (threshold 0.89).
+- Qwen topic filter dropped 2,430 of 19,036 papers (12.8%; Solar dropped 10.8% in v1).
+- Final: 15,783 train and 823 validation pairs.
+- Hard negatives re-mined for v2 with BM25 and bge-base-en-v1.5; validation papers never used as training negatives.
+
+**Reproducibility.** Model names are provider IDs and a hosted model may be retired or changed. Cached outputs and reports are in the repository where licences allow.
+
+**Credit.** PubMed data courtesy of the U.S. National Library of Medicine.
