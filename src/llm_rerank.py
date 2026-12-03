@@ -1,4 +1,4 @@
-import hashlib
+﻿import hashlib
 import json
 import re
 import threading
@@ -27,7 +27,7 @@ def parse_score(text):
     return int(m.group()) if m else None
 
 
-def openrouter_call(model, prompt, api_key, max_tokens=16, retries=5):
+def openrouter_call(model, prompt, api_key, max_tokens=16, retries=5, reasoning_effort=None):
     import requests
 
     for attempt in range(retries):
@@ -39,7 +39,7 @@ def openrouter_call(model, prompt, api_key, max_tokens=16, retries=5):
                     "model": model,
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0,
-                    "max_tokens": max_tokens,
+                    "max_tokens": max_tokens, **({"reasoning": {"effort": reasoning_effort}} if reasoning_effort else {}),
                 },
                 timeout=60,
             )
@@ -67,13 +67,13 @@ class LLMScorer:
     Readable replies are cached on disk. Unreadable replies are not cached.
     """
 
-    def __init__(self, model, cache_path, api_key=None, call=None, workers=8, max_tokens=16):
+    def __init__(self, model, cache_path, api_key=None, call=None, workers=8, max_tokens=16, reasoning_effort=None):
         self.model = model
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens; self.reasoning_effort = reasoning_effort
         self.cache_path = Path(cache_path)
         self.workers = workers
         self._call = call or (
-            lambda m, p: openrouter_call(m, p, api_key, max_tokens=self.max_tokens)
+            lambda m, p: openrouter_call(m, p, api_key, max_tokens=self.max_tokens, reasoning_effort=self.reasoning_effort)
         )
         self._lock = threading.Lock()
         self.cache = {}
@@ -90,7 +90,7 @@ class LLMScorer:
                     self.cache[rec["key"]] = rec
 
     def _key(self, prompt):
-        text = f"{self.model}\n{self.max_tokens}\n{prompt}"
+        text = f"{self.model}\n{self.max_tokens}\n{prompt}" + (f"\n{self.reasoning_effort}" if self.reasoning_effort else "")
         return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     def _score_prompt(self, prompt):
@@ -119,3 +119,4 @@ class LLMScorer:
         prompts = [build_prompt(q, d) for q, d in pairs]
         with ThreadPoolExecutor(self.workers) as pool:
             return list(pool.map(self._score_prompt, prompts))
+
