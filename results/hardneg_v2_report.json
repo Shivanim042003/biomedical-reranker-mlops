@@ -1,0 +1,40 @@
+{
+ "skip": 3,
+ "n": 5,
+ "margin": 0.95,
+ "depth": 100,
+ "train": {
+  "bm25_gold_in_top1": 0.7589811822847368,
+  "bm25_top10": 0.9160489133878223,
+  "bm25_top100": 0.971488310207185,
+  "dense_gold_in_top1": 0.8812012925299373,
+  "dense_top10": 0.9861876702781474,
+  "dense_top100": 0.9987961730976367,
+  "queries": 15783,
+  "filtered_as_possible_false_negative": {
+   "bm25": 4617,
+   "dense": 33105
+  },
+  "queries_with_fewer_than_n_negatives": {
+   "bm25": 0,
+   "dense": 123
+  }
+ },
+ "val": {
+  "bm25_gold_in_top1": 0.7545565006075334,
+  "bm25_top10": 0.9125151883353585,
+  "bm25_top100": 0.9732685297691372,
+  "dense_gold_in_top1": 0.8821385176184691,
+  "dense_top10": 0.9878493317132442,
+  "dense_top100": 1.0,
+  "queries": 823,
+  "filtered_as_possible_false_negative": {
+   "bm25": 237,
+   "dense": 1559
+  },
+  "queries_with_fewer_than_n_negatives": {
+   "bm25": 0,
+   "dense": 3
+  }
+ }
+}
