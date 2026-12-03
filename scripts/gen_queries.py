@@ -1,4 +1,4 @@
-import argparse
+﻿import argparse
 import json
 import os
 import random
@@ -19,7 +19,7 @@ PROMPT = (
 
 STYLES = [
     "Write it as a short natural-language question of at most 15 words.",
-    "Write it as a keyword phrase of 3 to 8 words, with no question mark.",
+    "Write it as a keyword phrase of 3 to 8 words, with no question mark.", "Write it as a one-sentence scientific claim of at most 25 words that the findings of this paper would support, stated in general terms.",
 ]
 
 
@@ -32,7 +32,7 @@ def ask(model, prompt, key, retries=5):
                 json={
                     "model": model,
                     "temperature": 0,
-                    "max_tokens": 48,
+                    "max_tokens": 64, "reasoning": {"effort": "none"},
                     "messages": [{"role": "user", "content": prompt}],
                 },
                 timeout=60,
@@ -47,7 +47,7 @@ def ask(model, prompt, key, retries=5):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=30)
-    p.add_argument("--model", default="upstage/solar-mini-4-5")
+    p.add_argument("--model", default="qwen/qwen3.8-27b")
     p.add_argument("--out", default="data/processed/synth_queries_pilot.jsonl")
     a = p.parse_args()
     key = os.environ["OPENROUTER_API_KEY"]
@@ -68,7 +68,7 @@ def main():
         prompt = PROMPT.format(
             title=d["title"],
             abstract=d["abstract"][:2000],
-            style=STYLES[int(d["id"]) % 2],
+            style=STYLES[int(d["id"]) % 3],
         )
         return d, ask(a.model, prompt, key)
 
@@ -82,3 +82,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
