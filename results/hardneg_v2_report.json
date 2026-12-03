@@ -7,13 +7,13 @@
   "bm25_gold_in_top1": 0.7589811822847368,
   "bm25_top10": 0.9160489133878223,
   "bm25_top100": 0.971488310207185,
-  "dense_gold_in_top1": 0.8812012925299373,
-  "dense_top10": 0.9861876702781474,
+  "dense_gold_in_top1": 0.8810112145979851,
+  "dense_top10": 0.9863143888994488,
   "dense_top100": 0.9987961730976367,
   "queries": 15783,
   "filtered_as_possible_false_negative": {
    "bm25": 4617,
-   "dense": 33105
+   "dense": 33104
   },
   "queries_with_fewer_than_n_negatives": {
    "bm25": 0,
