@@ -64,4 +64,5 @@ def main():
     print({k: v for k, v in rep.items() if k != "dropped_examples"})
     print("\n".join("  drop: " + t[:90] for t in dropped[:15]))
 
-main()
+if __name__ == "__main__":
+    main()

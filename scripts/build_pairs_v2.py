@@ -58,8 +58,9 @@ def main():
             continue
         kept.append({**r, "overlap": round(ov, 3)})
 
-    n_q = sum(1 for r in rows if int(r["id"]) % 2 == 0)
-    print(f"questions: {n_q}   keyword phrases: {len(rows) - n_q}")
+    n_q = sum(1 for r in rows if int(r["id"]) % 3 == 0)
+    n_k = sum(1 for r in rows if int(r["id"]) % 3 == 1)
+    print(f"questions: {n_q}   keyword phrases: {n_k}   claims: {len(rows) - n_q - n_k}")
     words = [len(r["query"].split()) for r in rows]
     print(f"words per query: mean {statistics.mean(words):.1f}, max {max(words)}")
     ovs = [o for o, _ in overlaps]
@@ -93,3 +94,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
